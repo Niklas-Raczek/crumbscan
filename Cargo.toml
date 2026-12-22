@@ -1,0 +1,52 @@
+[package]
+name = "crumbscan"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+description = "Collects cookies, browser storage and all connections of a website, on every page, and reports them as plain facts"
+publish = false
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
+chromiumoxide = { version = "0.9", default-features = false }
+clap = { version = "4", features = ["derive", "env"] }
+dns-lookup = "3"
+flate2 = "1"
+futures = "0.3"
+getrandom = "0.4"
+httpdate = "1"
+percent-encoding = "2"
+regex = "1"
+reqwest = { version = "0.13", features = ["gzip", "brotli"] }
+scraper = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+subtle = "2"
+tempfile = "3"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+url = { version = "2", features = ["serde"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[lints.rust]
+unsafe_code = "forbid"
+unreachable_pub = "warn"
+unused_qualifications = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Foreign data must never crash the service: errors are handled, not unwrapped.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "warn"
+missing_errors_doc = "allow"

@@ -1,0 +1,18 @@
+<!doctype html><title>Test Inc.</title><meta name="viewport" content="width=device-width"><script src="/banner.js" defer></script>
+<a href="/second.html">Second page</a> <a href="/nothing-here.html">Dead</a>
+<p>Start page</p>
+<script>
+const show = (host) => { new Image().src = `https://${host}/image.gif`; };
+setTimeout(() => show("delayed.test"), 6000);
+addEventListener("mousemove", () => show("mouse.test"), { once: true });
+addEventListener("touchstart", () => show("finger.test"), { once: true });
+addEventListener("wheel", () => show("wheel.test"), { once: true });
+if (innerWidth < 600) show("phone-only.test");
+document.head.append(Object.assign(document.createElement("link"), { rel: "preconnect", href: "https://silent.test" }));
+// What a tracker loads after its first report
+fetch("https://report.test/c", { method: "POST", mode: "no-cors", body: "x" }).then(() => show("reloaded.test"));
+fetch("/graphql", { method: "POST", body: "{}" });
+// This must never arrive
+fetch("/order/new", { method: "POST", body: "x" });
+fetch("/entry/1", { method: "DELETE" });
+</script>

@@ -1,0 +1,8 @@
+<!doctype html><title>Public website</title><p>Wants to get into the private network</p>
+<img src="http://intern.example/image"><img src="http://127.0.0.1:8080/image"><img src="https://cdn.example/allowed.png">
+<img src="http://cdn.example/allowed-http.png">
+<script>
+fetch("https://intern.example/fetch", {mode: "no-cors"}).catch(() => {});
+new WebSocket("wss://intern.example/ws"); new WebSocket("ws://intern.example/ws");
+new Worker("/worker.js");
+</script>

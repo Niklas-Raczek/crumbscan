@@ -1,0 +1,27 @@
+name: crumbscan
+
+services:
+  crumbscan:
+    build: .
+    image: crumbscan
+    restart: unless-stopped
+    init: true # cleans up Chromium processes that have ended
+    stop_grace_period: 30s # running scans save their state
+    # Only reachable from this computer. The API does not belong on the internet.
+    ports: ["127.0.0.1:${CRUMBSCAN_PORT:-8090}:8080"]
+    environment:
+      CRUMBSCAN_LISTEN: 0.0.0.0:8080
+      CRUMBSCAN_DATA: /results
+      CRUMBSCAN_TOKEN_FILE: /run/secrets/crumbscan-token
+    volumes:
+      - ./results:/results
+      - ./secrets/token:/run/secrets/crumbscan-token:ro
+    # The container may only do what it has to. SECURITY.md explains why.
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=2g,mode=1777"]
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=${CRUMBSCAN_DIR:-.}/docker/seccomp.json
+    mem_limit: 6g
+    pids_limit: 2048

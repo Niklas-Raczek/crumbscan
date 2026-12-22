@@ -1,0 +1,10 @@
+<!doctype html><title>Tries to send past the write protection</title><p>Worker</p>
+<script>
+new Worker("/worker.js");
+new SharedWorker("/shared.js");
+navigator.serviceWorker.register("/service.js");
+window.open("/pop" + "up.html");
+alert("Stops the page");
+localStorage["\x1b[31mred\nnew line"] = 1;
+addEventListener("pagehide", () => navigator.sendBeacon("https://beacon.test/data", "x"));
+</script>

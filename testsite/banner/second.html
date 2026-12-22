@@ -1,0 +1,6 @@
+<!doctype html><title>Test Inc.</title><script src="/banner.js" defer></script>
+<p>The same title as the error page, but a real page</p>
+<form id="f" action="/contact" method="post" target="there"><input name="a" value="1"></form><iframe name="there"></iframe>
+<script>setTimeout(() => document.getElementById("f").submit(), 300)</script>
+<div class="cookie-declaration">Here are all cookies of this website. <a href="#change">Change your cookie consent</a></div>
+<script>document.querySelector('a[href="#change"]').onclick = () => { new Image().src = "https://wrong-click.test/image.gif"; };</script>

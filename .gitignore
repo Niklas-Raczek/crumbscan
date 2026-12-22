@@ -1,0 +1,7 @@
+/target
+/results
+/secrets
+/reports
+/docker-compose.override.yml
+/testsite/.certs
+/testsite/.results
