@@ -22,6 +22,8 @@ however you like: Docker is one way, not a requirement.
 ```
 
 The first start creates the access token in `secrets/token`. The results are stored in `results/`.
+crumbscan runs as the owner of that folder, never as root. If you use `docker compose` without
+`start.sh`, set `CRUMBSCAN_UID` and `CRUMBSCAN_GID` to the owner of `results/` (default `1000`).
 The Docker setup adds a second wall around Chromium: no privileges, a read-only file system and a
 seccomp profile. `./build.sh --fresh` gets the latest Chromium. Do this about once a month, because
 Chromium constantly receives security updates. Then run `./start.sh`.

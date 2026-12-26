@@ -6,6 +6,8 @@ services:
     image: crumbscan
     restart: unless-stopped
     init: true # cleans up Chromium processes that have ended
+    # The owner of the results folder, so that crumbscan may write there. start.sh sets it.
+    user: "${CRUMBSCAN_UID:-1000}:${CRUMBSCAN_GID:-1000}"
     stop_grace_period: 30s # running scans save their state
     # Only reachable from this computer. The API does not belong on the internet.
     ports: ["127.0.0.1:${CRUMBSCAN_PORT:-8090}:8080"]

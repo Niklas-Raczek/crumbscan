@@ -35,6 +35,12 @@ impl Store {
     pub(super) async fn open(path: PathBuf) -> Result<(Self, BTreeMap<String, Value>)> {
         let context = || format!("The folder {} cannot be used", path.display());
         fs::create_dir_all(&path).await.with_context(context)?;
+        // Without this, every scan would be lost at the next restart, and nobody would notice.
+        let probe = path.join(".write-test");
+        fs::write(&probe, b"")
+            .await
+            .with_context(|| format!("The service may not write to {}", path.display()))?;
+        fs::remove_file(&probe).await.with_context(context)?;
         let mut scans = BTreeMap::new();
         let mut entries = fs::read_dir(&path).await.with_context(context)?;
         while let Some(entry) = entries.next_entry().await.with_context(context)? {

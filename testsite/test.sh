@@ -6,6 +6,10 @@ export CRUMBSCAN_DIR=..
 rm -rf .results
 mkdir -p .certs .results/data
 echo "only-for-this-test-0123456789-abcdefgh" >.results/token
+# Like start.sh: the service runs as the owner of the results.
+CRUMBSCAN_UID=${CRUMBSCAN_UID:-$(id -u)}
+CRUMBSCAN_GID=${CRUMBSCAN_GID:-$(id -g)}
+export CRUMBSCAN_UID CRUMBSCAN_GID
 [ -f .certs/test.crt ] || openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj /CN=test \
     -keyout .certs/test.key -out .certs/test.crt 2>/dev/null
 trap 'docker compose logs crumbscan --no-log-prefix >.results/service.log 2>&1; docker compose down >/dev/null 2>&1' EXIT
